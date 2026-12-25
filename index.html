@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الورّاق | احجز كتابك قبل أن يسبقك إليه أحد</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- شريط الإعلانات -->
+    <div class="topbar marquee" aria-hidden="true">
+        <div class="marquee-track" style="--dur:46s">
+            <span><i class="star">✦</i> شحن مجاني للطلبات فوق 15,000 ر.ي</span>
+            <span><i class="star">✦</i> وصل حديثاً: الطبعة الموقّعة من «ثلاثية غرناطة»</span>
+            <span><i class="star">✦</i> احجز قبل منتصف الليل واستلم كتابك صباحاً</span>
+            <span><i class="star">✦</i> نادي القراءة: لقاء الخميس 7 مساءً — فرع صنعاء</span>
+            <span><i class="star">✦</i> خصم 20% على رفّ الشعر حتى نهاية الأسبوع</span>
+            <span><i class="star">✦</i> شحن مجاني للطلبات فوق 15,000 ر.ي</span>
+            <span><i class="star">✦</i> وصل حديثاً: الطبعة الموقّعة من «ثلاثية غرناطة»</span>
+            <span><i class="star">✦</i> احجز قبل منتصف الليل واستلم كتابك صباحاً</span>
+            <span><i class="star">✦</i> نادي القراءة: لقاء الخميس 7 مساءً — فرع صنعاء</span>
+            <span><i class="star">✦</i> خصم 20% على رفّ الشعر حتى نهاية الأسبوع</span>
+        </div>
+    </div>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="wrap nav">
+            <a href="#" class="logo" aria-label="الورّاق">
+                <span class="logo-mark"><i></i><i></i><i></i><i></i></span> الورّاق
+            </a>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة">☰</button>
+            <nav class="nav-links" id="navLinks">
+                <a href="#catalog">المكتبة</a>
+                <a href="#top5">الأكثر حجزاً</a>
+                <a href="#how">كيف نعمل</a>
+                <a href="#member">العضوية</a>
+            </nav>
+            <button class="basket-btn" id="openBasket" aria-label="فتح قائمة الحجز" type="button">
+                🧺 قائمة الحجز
+                <span class="badge" id="basketCount" hidden>0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- الافتتاحية -->
+    <section class="hero">
+        <div class="wrap hero-grid">
+            <div class="rv">
+                <span class="overline">مكتبة الورّاق — صنعاء · عدن · تعز</span>
+                <h1>احجزه الليلة،<br><em>تصفّحه صباحاً.</em></h1>
+                <p>اختر كتابك من الرفوف، حدّد فرع الاستلام، ونجهّزه لك خلال ساعات — مغلفاً وباسمك، قبل أن يسبقك إليه
+                    أحد.</p>
+                <form class="hero-search" id="heroSearchForm">
+                    <input type="text" id="heroSearch" placeholder="ابحث عن عنوان أو مؤلف… مثل: درويش، غرناطة"
+                        aria-label="ابحث عن كتاب">
+                    <button type="submit">ابحث</button>
+                </form>
+                <div class="hero-stats">
+                    <div class="hstat">
+                        <strong><span class="count" data-to="12400">0</span><b>+</b></strong>
+                        <span>عنوان في الرفوف</span>
+                    </div>
+                    <div class="hstat">
+                        <strong><span class="count" data-to="3">0</span></strong>
+                        <span>فروع تستلم منها</span>
+                    </div>
+                    <div class="hstat">
+                        <strong><span class="count" data-to="96">0</span><b>%</b></strong>
+                        <span>من الأعضاء يكرّرون الحجز</span>
+                    </div>
+                </div>
+            </div>
+            <div class="stage rv">
+                <span class="shelf-tag">مفتوح الآن — الحجز متاح</span>
+                <div class="float-bk fb1"><svg width="64" height="50" viewBox="0 0 64 50" fill="none" stroke="#b9832a"
+                        stroke-width="2">
+                        <path
+                            d="M32 8 C22 2, 8 2, 2 6 V42 C8 38, 22 38, 32 44 C42 38, 56 38, 62 42 V6 C56 2, 42 2, 32 8 Z" />
+                        <path d="M32 8 V44" />
+                    </svg></div>
+                <div class="float-bk fb2"><svg width="46" height="56" viewBox="0 0 46 56" fill="none" stroke="#123f33"
+                        stroke-width="2">
+                        <rect x="4" y="4" width="36" height="48" rx="3" />
+                        <path d="M12 4 V52" />
+                        <path d="M18 16 H34 M18 24 H34 M18 32 H28" />
+                    </svg></div>
+                <div class="shelf" id="shelf"></div>
+                <div class="plank"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- شريط الاقتباسات -->
+    <div class="quote-band marquee" aria-hidden="true">
+        <div class="marquee-track" style="--dur:60s">
+            <span>«خيرُ جليسٍ في الأنامِ كتابُ» — المتنبي ✦</span>
+            <span>«الكتابُ خيرُ صديقٍ لا يخون» ✦</span>
+            <span>«من قرأَ، عاشَ ألفَ حياةٍ قبلَ أن يموت» ✦</span>
+            <span>«اقرأْ… فأنتَ ما تقرأ» ✦</span>
+            <span>«خيرُ جليسٍ في الأنامِ كتابُ» — المتنبي ✦</span>
+            <span>«الكتابُ خيرُ صديقٍ لا يخون» ✦</span>
+            <span>«من قرأَ، عاشَ ألفَ حياةٍ قبلَ أن يموت» ✦</span>
+            <span>«اقرأْ… فأنتَ ما تقرأ» ✦</span>
+        </div>
+    </div>
+
+    <!-- الكتالوج -->
+    <section class="catalog" id="catalog">
+        <div class="wrap">
+            <div class="sec-head rv">
+                <h2>أرفف <i>المكتبة</i></h2>
+                <span id="resultCount" style="color:var(--muted);font-size:14px"></span>
+            </div>
+            <p class="sec-sub rv">كل ما على الرفوف متاح للحجز الفوري — اختر، وسنجهّزه.</p>
+            <div class="toolbar rv">
+                <div class="chips" id="chips"></div>
+                <div class="tool-end">
+                    <input type="text" class="search-sm" id="catalogSearch" placeholder="🔎 عنوان أو مؤلف…">
+                    <select class="sort" id="sortSel" aria-label="ترتيب">
+                        <option value="popular">الأكثر حجزاً</option>
+                        <option value="rate">الأعلى تقييماً</option>
+                        <option value="priceAsc">السعر: الأقل أولاً</option>
+                        <option value="priceDesc">السعر: الأعلى أولاً</option>
+                    </select>
+                </div>
+            </div>
+            <div class="grid" id="bookGrid"></div>
+        </div>
+    </section>
+
+    <!-- الأكثر حجزاً -->
+    <section class="top5" id="top5">
+        <div class="wrap">
+            <div class="sec-head rv">
+                <h2 style="color:var(--paper)">الأكثر حجزاً <i>هذا الأسبوع</i></h2>
+            </div>
+            <p class="sec-sub rv">خمسة عناوين خطفها القرّاء من الرفوف قبل أن تجفّ أغلفتها.</p>
+            <div id="topList"></div>
+        </div>
+    </section>
+
+    <!-- خطوات الحجز -->
+    <section class="how" id="how">
+        <div class="wrap">
+            <div class="sec-head rv">
+                <h2>كيف يعمل <i>الحجز؟</i></h2>
+            </div>
+            <p class="sec-sub rv">أربع خطوات تفصلك عن كتابك — ولا تدفع إلا عند الاستلام.</p>
+            <div class="steps">
+                <div class="step rv">
+                    <div class="step-num">١</div>
+                    <h3>اختر كتابك</h3>
+                    <p>تصفّح الرفوف أو ابحث عن عنوانك المفضّل واطّلع على التقييمات.</p>
+                </div>
+                <div class="step rv">
+                    <div class="step-num">٢</div>
+                    <h3>احجزه وحدّد موعدك</h3>
+                    <p>أضفه للقائمة، اختر الفرع وتاريخ الاستلام الذي يناسبك.</p>
+                </div>
+                <div class="step rv">
+                    <div class="step-num">٣</div>
+                    <h3>يصلك رمز الحجز</h3>
+                    <p>نرسل لك رمزاً فورياً مثل WRQ-2417 مع رسالة تجهيز الكتاب.</p>
+                </div>
+                <div class="step rv">
+                    <div class="step-num">٤</div>
+                    <h3>استلم وتصفّح</h3>
+                    <p>أبرز الرمز في الفرع أو استلمه من سيارتك — الدفع عند الاستلام.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- العضوية -->
+    <section class="member" id="member">
+        <div class="wrap member-grid">
+            <div class="mcard-wrap rv">
+                <div class="mcard" id="mcard">
+                    <div class="mcard-top">
+                        <div class="mcard-logo">الورّاق</div>
+                        <div class="mchip"></div>
+                    </div>
+                    <div class="mcard-num">•••• •••• 4212</div>
+                    <div class="mcard-bot">
+                        <div><b>قارئ منذ 2023</b><span>عضوية ذهبية</span></div>
+                        <div><b>نقاط القراءة</b><span>1,840 نقطة</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="rv">
+                <h2>عضوية الورّاق الذهبية</h2>
+                <ul class="perks">
+                    <li>خصم 15% على كل الحجوزات، بلا سقف ولا مواسم.</li>
+                    <li>توصيل مجاني غير محدود لجميع فروع اليمن.</li>
+                    <li>أولوية حجز الطبعات المحدودة والنسخ الموقّعة.</li>
+                    <li>دعوة شهرية لنادي القراءة مع قهوتك على حسابنا.</li>
+                </ul>
+                <button class="btn btn-gold" type="button"
+                    onclick="toast('أهلاً بك بين الورّاقين! 🎉 سنتواصل معك لإتمام العضوية')">انضم الآن</button>
+                <p class="member-price">الاشتراك السنوي <b>9,900 ر.ي</b> فقط — أقل من ثمن كتابين.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قالوا عن الرف -->
+    <section class="quotes">
+        <div class="wrap">
+            <div class="sec-head rv" style="justify-content:center;text-align:center">
+                <h2>قالوا عن <i>الرفّ</i></h2>
+            </div>
+            <div class="quote-cards">
+                <div class="qcard rv">
+                    <p>«أحجز بالليل، وأستلم قهوتي مع كتابي صباحاً. طقسٌ لا أتركه.»</p>
+                    <footer><b>سارة العتيبي</b> — عضوة منذ 2023</footer>
+                </div>
+                <div class="qcard rv">
+                    <p>«لم أجد رفيقاً أوفى من كتاب، ولا مكتبةً تحفظ لي نسختي مثل الورّاق.»</p>
+                    <footer><b>خالد المطيري</b> — 47 حجزاً هذا العام</footer>
+                </div>
+                <div class="qcard rv">
+                    <p>«طلبت طبعة موقّعة الساعة 11 ليلاً، كانت تنتظرني باسمي الساعة 9 صباحاً.»</p>
+                    <footer><b>نورة القحطاني</b> — عضوية ذهبية</footer>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer id="footer">
+        <div class="foot-mark">الورّاق</div>
+        <div class="wrap foot-grid">
+            <div>
+                <div class="foot-logo">الورّاق</div>
+                <p style="font-size:14px;max-width:34ch">مكتبةٌ للحجز والاستلام: نجهّز لك كتابك مغلفاً باسمك، وتُدفع
+                    قيمته حين يلامس يديك.</p>
+            </div>
+            <div>
+                <h4>الفروع</h4>
+                <ul>
+                    <li class="branch"><b>حدة — صنعاء</b><span>يومياً 9ص – 12م</span></li>
+                    <li class="branch"><b>كريتر — عدن</b><span>يومياً 10ص – 11م</span></li>
+                    <li class="branch"><b>المظفر — تعز</b><span>يومياً 10ص – 11م</span></li>
+                </ul>
+            </div>
+            <div>
+                <h4>روابط</h4>
+                <ul>
+                    <li><a href="#catalog">المكتبة</a></li>
+                    <li><a href="#top5">الأكثر حجزاً</a></li>
+                    <li><a href="#how">كيف نعمل</a></li>
+                    <li><a href="#member">العضوية الذهبية</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>نشرة الورّاق</h4>
+                <p style="font-size:13.5px">وصية قراءة واحدة كل جمعة، لا أكثر.</p>
+                <form class="news-form" id="newsForm">
+                    <input type="email" required placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني">
+                    <button type="submit">اشترك</button>
+                </form>
+            </div>
+        </div>
+        <div class="wrap foot-bottom">
+            <span>© 2026 مكتبة الورّاق — جميع الحقوق محفوظة</span>
+            <span>صُنع بحبرٍ كثير وحبٍّ أكثر 📜</span>
+        </div>
+    </footer>
+
+    <!-- سلة الحجز -->
+    <div class="overlay" id="overlay"></div>
+    <aside class="drawer" id="drawer" aria-label="قائمة الحجز">
+        <div class="drawer-head">
+            <h3>قائمة الحجز <span id="drawerCount"></span></h3>
+            <button class="icon-btn" id="closeDrawer" aria-label="إغلاق" type="button">✕</button>
+        </div>
+        <div class="drawer-body" id="cartBody">
+            <div id="cartList"></div>
+            <div class="cart-form" id="cartForm" hidden>
+                <label>فرع الاستلام
+                    <select id="branchSel">
+                        <option>الفرع الرئيسي — حدة، صنعاء</option>
+                        <option>فرع عدن — كريتر</option>
+                        <option>فرع تعز — المظفر</option>
+                    </select>
+                </label>
+                <label>تاريخ الاستلام
+                    <input type="date" id="pickupDate">
+                </label>
+                <div class="cart-total"><span>الإجمالي — يُدفع عند الاستلام</span><strong id="cartTotal">0 ر.ي</strong>
+                </div>
+                <button class="btn btn-gold btn-block" id="confirmBtn" type="button">تأكيد الحجز ✓</button>
+                <p class="cart-note">يمكنك الإلغاء مجاناً حتى قبل موعد الاستلام بساعتين.</p>
+            </div>
+        </div>
+        <div class="cart-success" id="cartSuccess" hidden>
+            <div class="success-mark">✓</div>
+            <h4>تم حجزك بنجاح!</h4>
+            <p>رمز الحجز — أبرزه عند الاستلام</p>
+            <div class="res-code" id="resCode">WRQ-0000</div>
+            <p id="resSummary"></p><br>
+            <button class="btn btn-green btn-block" id="newReserve" type="button">حجز جديد</button>
+        </div>
+    </aside>
+
+    <div class="toast-wrap" id="toastWrap"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
