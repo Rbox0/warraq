@@ -1,0 +1,210 @@
+/* ============================================
+   📱 MEDIA QUERIES - التصميم المتجاوب
+   ============================================ */
+
+@media(max-width:960px) {
+    .hero-grid {
+        grid-template-columns: 1fr
+    }
+
+    .stage {
+        order: 2
+    }
+
+    .member-grid {
+        grid-template-columns: 1fr
+    }
+
+    .foot-grid {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .steps {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .steps::before {
+        display: none
+    }
+
+    .step:nth-child(even) {
+        margin-top: 0
+    }
+
+    .top-row {
+        grid-template-columns: 60px 60px 1fr;
+        grid-auto-rows: auto
+    }
+
+    .top-count {
+        grid-column: 1/-1
+    }
+
+    .top-row .btn {
+        grid-column: 2/-1
+    }
+}
+
+@media(max-width:860px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        inset-inline-start: 0;
+        inset-inline-end: 0;
+        background: var(--paper);
+        flex-direction: column;
+        padding: 16px;
+        border-bottom: 2px solid var(--ink);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, .1);
+    }
+
+    .nav-links.open {
+        display: flex
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-inline-start: auto
+    }
+
+    .basket-btn {
+        margin-inline-start: 0
+    }
+}
+
+@media(max-width:760px) {
+    .hero-stats {
+        gap: 20px
+    }
+
+    .hstat {
+        min-width: 120px
+    }
+
+    .hstat strong {
+        font-size: 34px
+    }
+
+    .hstat strong b {
+        font-size: 22px
+    }
+
+    .tool-end {
+        margin-inline-start: 0;
+        width: 100%;
+        justify-content: space-between
+    }
+
+    .search-sm {
+        width: 100%;
+        flex: 1
+    }
+}
+
+@media(max-width:600px) {
+    .hero {
+        padding: 40px 0 0
+    }
+
+    .hero-search {
+        flex-direction: column
+    }
+
+    .hero-search input {
+        border-bottom: 1px solid var(--line)
+    }
+
+    .hero-search button {
+        padding: 12px
+    }
+
+    .hero-stats {
+        flex-direction: column;
+        gap: 16px
+    }
+
+    .hstat {
+        min-width: auto;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between
+    }
+
+    .hstat strong {
+        font-size: 32px
+    }
+
+    .foot-grid {
+        grid-template-columns: 1fr
+    }
+
+    .steps {
+        grid-template-columns: 1fr
+    }
+
+    .qcard {
+        max-width: 100%
+    }
+
+    .drawer {
+        width: 100%
+    }
+}
+
+@media(max-width:480px) {
+    .logo {
+        font-size: 22px
+    }
+
+    .basket-btn {
+        padding: 7px 12px;
+        font-size: 12px
+    }
+
+    .hero h1 {
+        font-size: 32px
+    }
+
+    .grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 16px
+    }
+
+    .cover h3 {
+        font-size: 17px
+    }
+
+    .binfo h3 {
+        font-size: 17px
+    }
+
+    .price {
+        font-size: 16px
+    }
+
+    .shelf {
+        padding: 0 10px;
+        gap: 4px
+    }
+
+    .spine {
+        font-size: 11px;
+        padding: 12px 0
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important
+    }
+
+    .rv {
+        opacity: 1;
+        transform: none
+    }
+}

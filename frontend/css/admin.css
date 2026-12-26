@@ -1,0 +1,239 @@
+.admin-page {
+    min-height: 100vh
+}
+
+.admin-loading {
+    padding: 80px 20px;
+    text-align: center
+}
+
+.admin-layout {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr)
+}
+
+.admin-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px 18px;
+    background: var(--green-d);
+    color: var(--paper)
+}
+
+.admin-sidebar .account-logo {
+    margin: 0;
+    color: var(--gold);
+    text-align: right
+}
+
+.admin-welcome {
+    overflow-wrap: anywhere;
+    color: #cfd9d2
+}
+
+.admin-nav {
+    display: grid;
+    gap: 7px
+}
+
+.admin-nav button,
+.admin-logout {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid rgba(246, 241, 228, .22);
+    border-radius: 7px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: right
+}
+
+.admin-nav button:hover,
+.admin-nav button.active {
+    border-color: var(--gold);
+    background: rgba(217, 161, 60, .14);
+    color: var(--gold)
+}
+
+.admin-back {
+    margin-top: auto;
+    color: #d4ddce
+}
+
+.admin-logout {
+    border-color: var(--red);
+    color: #ffd8cc
+}
+
+.admin-content {
+    width: min(1500px, 100%);
+    min-width: 0;
+    margin: 0 auto;
+    padding: clamp(20px, 4vw, 52px)
+}
+
+.admin-content h1 {
+    font-size: clamp(30px, 4vw, 42px)
+}
+
+.admin-subtitle {
+    margin: 4px 0 26px;
+    color: var(--muted)
+}
+
+.admin-notice {
+    min-height: 1.7em;
+    margin-bottom: 12px;
+    color: var(--red)
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 15px
+}
+
+.admin-stat,
+.admin-form-panel,
+.admin-table-wrap {
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    background: var(--card)
+}
+
+.admin-stat {
+    display: grid;
+    gap: 12px;
+    padding: 22px
+}
+
+.admin-stat span {
+    color: var(--muted)
+}
+
+.admin-stat strong {
+    color: var(--green);
+    font-family: var(--disp);
+    font-size: 34px
+}
+
+.admin-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px
+}
+
+.admin-form-panel {
+    margin: 14px 0 20px;
+    padding: 20px
+}
+
+.admin-form-panel h2 {
+    margin-bottom: 12px
+}
+
+.admin-book-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px
+}
+
+.admin-book-form label {
+    display: grid;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600
+}
+
+.admin-book-form input,
+.admin-book-form select,
+.reservation-status {
+    min-width: 0;
+    width: 100%;
+    min-height: 40px;
+    padding: 7px 9px;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: white;
+    color: var(--ink);
+    font: inherit
+}
+
+.admin-book-form input[type=color] {
+    padding: 3px
+}
+
+.admin-form-actions {
+    grid-column: 1/-1;
+    display: flex;
+    gap: 10px
+}
+
+.admin-table-wrap {
+    overflow-x: auto
+}
+
+.admin-table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right
+}
+
+.admin-table-wrap th,
+.admin-table-wrap td {
+    padding: 12px;
+    border-bottom: 1px solid var(--line)
+}
+
+.admin-table-wrap th {
+    white-space: nowrap;
+    background: var(--paper2)
+}
+
+.admin-table-wrap td {
+    min-width: 85px
+}
+
+.admin-button {
+    padding: 6px 10px;
+    border: 1px solid var(--green);
+    border-radius: 5px;
+    background: transparent;
+    color: var(--green);
+    font: inherit
+}
+
+.admin-button.danger {
+    border-color: var(--red);
+    color: var(--red)
+}
+
+@media(max-width:760px) {
+    .admin-layout {
+        grid-template-columns: 1fr
+    }
+
+    .admin-sidebar {
+        position: static;
+        height: auto
+    }
+
+    .admin-nav {
+        grid-template-columns: repeat(auto-fit, minmax(125px, 1fr))
+    }
+
+    .admin-back {
+        margin-top: 0
+    }
+
+    .admin-section-heading {
+        align-items: flex-start;
+        flex-direction: column
+    }
+}

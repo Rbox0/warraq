@@ -1,0 +1,174 @@
+.account-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 10% 10%, rgba(217, 161, 60, .20), transparent 36%),
+        var(--paper)
+}
+
+.account-shell {
+    width: min(480px, 92%);
+    margin: 0 auto;
+    padding: 34px 0 60px
+}
+
+.account-shell-wide {
+    width: min(850px, 92%)
+}
+
+.account-logo {
+    display: block;
+    margin-bottom: 20px;
+    color: var(--green);
+    font-family: var(--disp);
+    font-size: 34px;
+    font-weight: 700;
+    text-align: center
+}
+
+.account-card {
+    padding: clamp(24px, 5vw, 44px);
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 8px 10px 0 rgba(35, 32, 25, .12)
+}
+
+.account-card > .overline {
+    margin-bottom: 6px
+}
+
+.account-card h1 {
+    margin-bottom: 4px;
+    font-size: clamp(30px, 6vw, 42px)
+}
+
+.account-card > p {
+    color: var(--muted)
+}
+
+.account-card form,
+.account-card label {
+    display: grid;
+    gap: 10px
+}
+
+.account-card form {
+    gap: 17px;
+    margin-top: 24px
+}
+
+.account-card label {
+    gap: 6px;
+    font-weight: 600
+}
+
+.account-card label small {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 400
+}
+
+.account-card input {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 2px solid var(--line-strong);
+    border-radius: 7px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    direction: rtl
+}
+
+.account-card input:focus {
+    border-color: var(--green);
+    outline: 2px solid rgba(18, 63, 51, .15)
+}
+
+.account-card button:disabled {
+    cursor: wait;
+    opacity: .65
+}
+
+.auth-notice {
+    min-height: 1.5em;
+    margin-top: 12px;
+    color: var(--red) !important
+}
+
+.admin-account-notice {
+    display: grid;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    color: var(--red)
+}
+
+.auth-hint {
+    margin-top: 10px;
+    text-align: center
+}
+
+.auth-hint a,
+.back-link {
+    color: var(--green);
+    font-weight: 700;
+    text-decoration: underline
+}
+
+.back-link {
+    display: block;
+    margin-top: 20px;
+    text-align: center
+}
+
+.account-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 34px
+}
+
+.account-card h2 {
+    margin-bottom: 14px
+}
+
+.account-reservations {
+    display: grid;
+    gap: 10px
+}
+
+.account-reservation {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: #fff
+}
+
+.account-reservation span {
+    display: block;
+    color: var(--muted);
+    font-size: 13px
+}
+
+.account-reservation strong {
+    color: var(--green)
+}
+
+@media(max-width:600px) {
+    .account-heading,
+    .account-reservation {
+        grid-template-columns: 1fr;
+        align-items: start
+    }
+
+    .account-heading {
+        flex-direction: column
+    }
+}

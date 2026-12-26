@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب | الورّاق</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/account.css">
+</head>
+<body class="account-page">
+    <main class="account-shell">
+        <a class="account-logo" href="index.html">الورّاق</a>
+        <section class="account-card">
+            <span class="overline">رفّك الشخصي</span>
+            <h1>إنشاء حساب جديد</h1>
+            <p>أنشئ حساباً لتأكيد حجوزاتك والرجوع إليها في أي وقت.</p>
+            <form id="authForm" data-mode="register">
+                <label>الاسم
+                    <input name="name" type="text" autocomplete="name" required minlength="2" maxlength="120">
+                </label>
+                <label>البريد الإلكتروني
+                    <input name="email" type="email" autocomplete="email" required maxlength="190">
+                </label>
+                <label>كلمة المرور <small>10 أحرف على الأقل، وبحد أقصى 72 بايتاً</small>
+                    <input name="password" type="password" autocomplete="new-password" required minlength="10">
+                </label>
+                <label>تأكيد كلمة المرور
+                    <input name="password_confirmation" type="password" autocomplete="new-password" required minlength="10">
+                </label>
+                <button class="btn btn-green btn-block" type="submit">إنشاء الحساب</button>
+            </form>
+            <p class="auth-notice" id="authNotice" role="alert"></p>
+            <p class="auth-hint">لديك حساب بالفعل؟ <a href="login.html">سجّل الدخول</a></p>
+            <a class="back-link" href="index.html">العودة إلى المكتبة</a>
+        </section>
+    </main>
+    <script type="module" src="js/auth.js"></script>
+</body>
+</html>

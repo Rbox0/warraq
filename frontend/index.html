@@ -10,7 +10,13 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/catalog.css">
+    <link rel="stylesheet" href="css/sections.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
 
 <body>
@@ -43,7 +49,9 @@
                 <a href="#top5">الأكثر حجزاً</a>
                 <a href="#how">كيف نعمل</a>
                 <a href="#member">العضوية</a>
+                <a href="login.html" id="authLink">دخول / إنشاء حساب</a>
             </nav>
+            <button class="basket-btn" id="logoutBtn" type="button" hidden>خروج</button>
             <button class="basket-btn" id="openBasket" aria-label="فتح قائمة الحجز" type="button">
                 🧺 قائمة الحجز
                 <span class="badge" id="basketCount" hidden>0</span>
@@ -66,16 +74,16 @@
                 </form>
                 <div class="hero-stats">
                     <div class="hstat">
-                        <strong><span class="count" data-to="12400">0</span><b>+</b></strong>
-                        <span>عنوان في الرفوف</span>
+                        <strong><span class="count" id="bookCount">0</span></strong>
+                        <span>كتاب في الفهرس</span>
                     </div>
                     <div class="hstat">
-                        <strong><span class="count" data-to="3">0</span></strong>
+                        <strong><span class="count" id="branchCount">0</span></strong>
                         <span>فروع تستلم منها</span>
                     </div>
                     <div class="hstat">
-                        <strong><span class="count" data-to="96">0</span><b>%</b></strong>
-                        <span>من الأعضاء يكرّرون الحجز</span>
+                        <strong><span class="count" id="categoryCount">0</span></strong>
+                        <span>فئات للقراءة</span>
                     </div>
                 </div>
             </div>
@@ -120,7 +128,7 @@
                 <h2>أرفف <i>المكتبة</i></h2>
                 <span id="resultCount" style="color:var(--muted);font-size:14px"></span>
             </div>
-            <p class="sec-sub rv">كل ما على الرفوف متاح للحجز الفوري — اختر، وسنجهّزه.</p>
+            <p class="sec-sub rv">تصفّح الكتب وتحقّق من حالة توفر كل عنوان قبل إضافته إلى قائمة الحجز.</p>
             <div class="toolbar rv">
                 <div class="chips" id="chips"></div>
                 <div class="tool-end">
@@ -141,9 +149,9 @@
     <section class="top5" id="top5">
         <div class="wrap">
             <div class="sec-head rv">
-                <h2 style="color:var(--paper)">الأكثر حجزاً <i>هذا الأسبوع</i></h2>
+                <h2 style="color:var(--paper)">الأكثر حجزاً <i>في طلبات القراء</i></h2>
             </div>
-            <p class="sec-sub rv">خمسة عناوين خطفها القرّاء من الرفوف قبل أن تجفّ أغلفتها.</p>
+            <p class="sec-sub rv">ترتيب الكتب بحسب عدد الطلبات المسجّلة في قاعدة البيانات.</p>
             <div id="topList"></div>
         </div>
     </section>
@@ -204,8 +212,7 @@
                     <li>أولوية حجز الطبعات المحدودة والنسخ الموقّعة.</li>
                     <li>دعوة شهرية لنادي القراءة مع قهوتك على حسابنا.</li>
                 </ul>
-                <button class="btn btn-gold" type="button"
-                    onclick="toast('أهلاً بك بين الورّاقين! 🎉 سنتواصل معك لإتمام العضوية')">انضم الآن</button>
+                <button class="btn btn-gold" id="memberJoinBtn" type="button">انضم الآن</button>
                 <p class="member-price">الاشتراك السنوي <b>9,900 ر.ي</b> فقط — أقل من ثمن كتابين.</p>
             </div>
         </div>
@@ -245,10 +252,7 @@
             </div>
             <div>
                 <h4>الفروع</h4>
-                <ul>
-                    <li class="branch"><b>حدة — صنعاء</b><span>يومياً 9ص – 12م</span></li>
-                    <li class="branch"><b>كريتر — عدن</b><span>يومياً 10ص – 11م</span></li>
-                    <li class="branch"><b>المظفر — تعز</b><span>يومياً 10ص – 11م</span></li>
+                <ul id="branchList">
                 </ul>
             </div>
             <div>
@@ -286,10 +290,8 @@
             <div id="cartList"></div>
             <div class="cart-form" id="cartForm" hidden>
                 <label>فرع الاستلام
-                    <select id="branchSel">
-                        <option>الفرع الرئيسي — حدة، صنعاء</option>
-                        <option>فرع عدن — كريتر</option>
-                        <option>فرع تعز — المظفر</option>
+                    <select id="branchSel" required>
+                        <option value="" selected disabled>اختر الفرع</option>
                     </select>
                 </label>
                 <label>تاريخ الاستلام
@@ -313,7 +315,7 @@
 
     <div class="toast-wrap" id="toastWrap"></div>
 
-    <script src="script.js"></script>
+    <script type="module" src="js/app.js"></script>
 </body>
 
 </html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الإدارة | الورّاق</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-page">
+    <p class="admin-loading" id="adminLoading">جارٍ التحقق من صلاحيات الإدارة…</p>
+    <div id="adminApp" class="admin-layout" hidden>
+        <aside class="admin-sidebar">
+            <a class="account-logo" href="../index.html">الورّاق</a>
+            <p id="adminWelcome" class="admin-welcome"></p>
+            <nav id="adminNav" class="admin-nav" aria-label="قائمة الإدارة">
+                <button class="active" data-tab="dashboard" type="button">الرئيسية</button>
+                <button data-tab="books" type="button">إدارة الكتب</button>
+                <button data-tab="reservations" type="button">الحجوزات</button>
+                <button data-tab="customers" type="button">حسابات القرّاء</button>
+                <button data-tab="newsletter" type="button">مشتركو النشرة</button>
+            </nav>
+            <a class="admin-back" href="../index.html">العودة إلى المكتبة</a>
+            <button class="admin-logout" id="adminLogout" type="button">تسجيل الخروج</button>
+        </aside>
+        <main class="admin-content">
+            <p class="admin-notice" id="adminNotice" role="alert"></p>
+            <section id="dashboardSection">
+                <h1>لوحة الإدارة</h1>
+                <p class="admin-subtitle">ملخص بيانات المكتبة والحجوزات المسجلة.</p>
+                <div id="dashboardCards" class="admin-stats"></div>
+            </section>
+            <section id="booksSection" hidden>
+                <div class="admin-section-heading">
+                    <div><h1>إدارة الكتب</h1><p class="admin-subtitle">أضف الكتب وعدّل بياناتها أو توفرها.</p></div>
+                    <button class="btn btn-green" id="addBookButton" type="button">إضافة كتاب</button>
+                </div>
+                <div class="admin-form-panel" id="bookFormPanel" hidden>
+                    <h2 id="bookFormTitle">إضافة كتاب</h2>
+                    <form id="bookForm" class="admin-book-form">
+                        <input id="bookId" name="id" type="hidden">
+                        <label>عنوان الكتاب<input id="bookTitle" name="title" required maxlength="255"></label>
+                        <label>المؤلف<input id="bookAuthor" name="author" required maxlength="255"></label>
+                        <label>الفئة<input id="bookCategory" name="category" required maxlength="100"></label>
+                        <label>السعر<input id="bookPrice" name="price" type="number" min="1" step="0.01" required></label>
+                        <label>السعر السابق<input id="bookOriginalPrice" name="original_price" type="number" min="1" step="0.01"></label>
+                        <label>التقييم<input id="bookRating" name="rating" type="number" min="0" max="5" step="0.1" required></label>
+                        <label>التوفر
+                            <select id="bookAvailability" name="availability">
+                                <option value="ok">متاح</option><option value="low">كمية محدودة</option>
+                                <option value="pre">حجز مسبق</option><option value="out">غير متوفر</option>
+                            </select>
+                        </label>
+                        <label>لون الغلاف<input id="bookColor" name="color" type="color" required></label>
+                        <label>نمط الغلاف
+                            <select id="bookPattern" name="pattern">
+                                <option value="p-grid">شبكي</option><option value="p-dots">نقاط</option>
+                                <option value="p-stripes">خطوط</option><option value="p-rays">أشعة</option>
+                            </select>
+                        </label>
+                        <div class="admin-form-actions">
+                            <button class="btn btn-green" type="submit">حفظ</button>
+                            <button class="btn btn-ghost" id="cancelBookButton" type="button">إلغاء</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="admin-table-wrap"><table><thead><tr><th>الكتاب</th><th>المؤلف</th><th>الفئة</th><th>السعر</th><th>التوفر</th><th>إجراء</th></tr></thead><tbody id="adminBooksTable"></tbody></table></div>
+            </section>
+            <section id="reservationsSection" hidden>
+                <h1>إدارة الحجوزات</h1><p class="admin-subtitle">راجع بيانات الاستلام وحدّث حالة كل حجز.</p>
+                <div class="admin-table-wrap"><table><thead><tr><th>الرمز</th><th>القارئ</th><th>البريد</th><th>الكتب</th><th>الفرع</th><th>التاريخ</th><th>الإجمالي</th><th>الحالة</th></tr></thead><tbody id="adminReservationsTable"></tbody></table></div>
+            </section>
+            <section id="customersSection" hidden>
+                <h1>حسابات القرّاء</h1><p class="admin-subtitle">قائمة الحسابات المسجلة.</p>
+                <div class="admin-table-wrap"><table><thead><tr><th>الاسم</th><th>البريد الإلكتروني</th><th>تاريخ الإنشاء</th></tr></thead><tbody id="adminCustomersTable"></tbody></table></div>
+            </section>
+            <section id="newsletterSection" hidden>
+                <h1>مشتركو النشرة</h1><p class="admin-subtitle">عناوين البريد المسجلة في النشرة البريدية.</p>
+                <div class="admin-table-wrap"><table><thead><tr><th>البريد الإلكتروني</th><th>تاريخ الاشتراك</th></tr></thead><tbody id="adminNewsletterTable"></tbody></table></div>
+            </section>
+        </main>
+    </div>
+    <div class="toast-wrap" id="toastWrap"></div>
+    <script type="module" src="../js/admin.js"></script>
+</body>
+</html>
