@@ -9,11 +9,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit();
 }
 
+$documentRoot = realpath($_SERVER['DOCUMENT_ROOT'] ?? '');
+$projectRoot = realpath(__DIR__ . DIRECTORY_SEPARATOR . '..');
+$sessionPath = '/';
+if ($documentRoot && $projectRoot) {
+    $documentRoot = rtrim($documentRoot, DIRECTORY_SEPARATOR);
+    $documentPrefix = $documentRoot . DIRECTORY_SEPARATOR;
+    if (stripos($projectRoot, $documentPrefix) === 0) {
+        $relativeRoot = substr($projectRoot, strlen($documentRoot));
+        $sessionPath = '/' . trim(str_replace(DIRECTORY_SEPARATOR, '/', $relativeRoot), '/') . '/';
+    } elseif (strcasecmp($projectRoot, $documentRoot) === 0) {
+        $sessionPath = '/';
+    }
+}
+
+session_name('WARRAQSESSID');
 session_set_cookie_params([
     'httponly' => true,
     'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
     'samesite' => 'Lax',
-    'path' => '/',
+    'path' => $sessionPath,
 ]);
 ini_set('session.use_strict_mode', '1');
 ini_set('session.use_only_cookies', '1');
