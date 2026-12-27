@@ -353,9 +353,6 @@ footer {
 }
 
 .foot-logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
     font-family: var(--disp);
     font-size: 34px;
     color: var(--gold);

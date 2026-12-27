@@ -16,10 +16,7 @@
 }
 
 .account-logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
+    display: block;
     margin-bottom: 20px;
     color: var(--green);
     font-family: var(--disp);
