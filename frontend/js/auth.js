@@ -4,10 +4,10 @@ import { $ } from './ui.js';
 const form = $('#authForm');
 const notice = $('#authNotice');
 const parameters = new URLSearchParams(window.location.search);
-const isAdminLogin = parameters.get('next') === 'admin/dashboard.html';
+const isAdminLogin = parameters.get('next') === 'admin/dashboard.php';
 
 function destination(user) {
-  if (user.role === 'admin') return 'admin/dashboard.html';
+  if (user.role === 'admin') return 'admin/dashboard.php';
   const next = parameters.get('next');
   if (next === 'index.html') {
     return '../index.html';

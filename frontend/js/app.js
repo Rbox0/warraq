@@ -28,7 +28,7 @@ async function initializeAccountNavigation() {
     const link = $('#authLink');
     if (!user) return;
     link.textContent = user.role === 'admin' ? 'لوحة الإدارة' : `مرحباً، ${user.name}`;
-    link.href = user.role === 'admin' ? 'frontend/admin/dashboard.html' : 'frontend/account.html';
+    link.href = user.role === 'admin' ? 'frontend/admin/dashboard.php' : 'frontend/account.html';
     $('#logoutBtn').hidden = false;
   } catch (error) {
     console.error('تعذر التحقق من جلسة المستخدم:', error);

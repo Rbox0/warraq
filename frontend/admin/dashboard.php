@@ -1,3 +1,14 @@
+<?php
+require_once __DIR__ . '/../../backend/bootstrap.php';
+
+header('Content-Type: text/html; charset=utf-8');
+
+$user = current_user();
+if (!$user || $user['role'] !== 'admin') {
+    header('Location: ../login.html?next=admin/dashboard.php', true, 302);
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>

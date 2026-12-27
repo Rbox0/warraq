@@ -6,7 +6,7 @@ try {
   if (!user) {
     window.location.replace('login.html?next=account.html');
   } else if (user.role === 'admin') {
-    window.location.replace('admin/dashboard.html');
+    window.location.replace('admin/dashboard.php');
   } else {
     $('#accountName').textContent = user.name;
     $('#accountEmail').textContent = user.email;
