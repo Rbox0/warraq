@@ -11,7 +11,7 @@ import {
   updateAdminReservation
 } from './api.js';
 import { confirmLogout } from './confirm.js?v=20261227-6';
-import { $, escapeHTML, formatPrice, getFirstName, showToast } from './ui.js';
+import { $, escapeHTML, formatPrice, getFirstName, showToast } from './ui.js?v=20261227-8';
 
 const statuses = {
   pending: 'بانتظار التأكيد',
@@ -47,6 +47,79 @@ function renderDashboard(counts) {
       <strong>${Number(value).toLocaleString('en-US')}</strong>
     </article>
   `).join('');
+}
+
+function renderReservationChart(reservationsByMonth, currentMonth) {
+  const totalsByMonth = new Map(reservationsByMonth.map(item => [item.month, Number(item.total)]));
+  const monthFormatter = new Intl.DateTimeFormat('ar', { month: 'short' });
+  const [year, month] = currentMonth.split('-').map(Number);
+  const months = Array.from({ length: 6 }, (_, index) => {
+    const date = new Date(year, month - 6 + index, 1);
+    const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+    return {
+      label: monthFormatter.format(date),
+      total: totalsByMonth.get(key) || 0
+    };
+  });
+  const maxTotal = Math.max(...months.map(month => month.total), 1);
+
+  $('#reservationChart').innerHTML = months.map(month => {
+    const height = month.total ? Math.max(5, month.total / maxTotal * 100) : 2;
+    return `
+      <div class="admin-chart-column">
+        <span class="admin-chart-value">${month.total.toLocaleString('en-US')}</span>
+        <div class="admin-chart-track" role="img" aria-label="${escapeHTML(month.label)}: ${month.total}">
+          <span class="admin-chart-bar" style="--bar-height: ${height}%"></span>
+        </div>
+        <span class="admin-chart-label">${escapeHTML(month.label)}</span>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderReservationStatuses(statusCounts) {
+  const total = Object.values(statusCounts).reduce((sum, count) => sum + Number(count), 0);
+  $('#reservationStatusSummary').innerHTML = Object.entries(statuses).map(([key, label]) => {
+    const count = Number(statusCounts[key] || 0);
+    const width = total ? count / total * 100 : 0;
+    return `
+      <div class="admin-status-item">
+        <div class="admin-status-label"><span>${label}</span><strong>${count.toLocaleString('en-US')}</strong></div>
+        <div class="admin-status-track" aria-hidden="true"><span data-status="${key}" style="--status-width: ${width}%"></span></div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderBranches(branches) {
+  $('#adminBranches').innerHTML = branches.map(branch => `
+    <article class="admin-branch-card">
+      <h3>${escapeHTML(branch.name)}</h3>
+      <p>${escapeHTML(branch.hours)}</p>
+      <strong>${Number(branch.reservation_count).toLocaleString('en-US')}</strong>
+      <span>حجز مسجل</span>
+    </article>
+  `).join('');
+}
+
+function renderRecentReservations(reservations) {
+  $('#recentReservationsTable').innerHTML = reservations.length
+    ? reservations.map(reservation => {
+      const status = Object.prototype.hasOwnProperty.call(statuses, reservation.status)
+        ? reservation.status
+        : 'unknown';
+      return `
+        <tr>
+          <td>${escapeHTML(reservation.code)}</td>
+          <td>${escapeHTML(reservation.customer_name || 'حجز سابق غير مرتبط بحساب')}</td>
+          <td>${escapeHTML(reservation.branch)}</td>
+          <td>${escapeHTML(reservation.created_at)}</td>
+          <td>${formatPrice(reservation.total_price)}</td>
+          <td><span class="admin-status-badge" data-status="${status}">${statuses[status] || 'غير معروف'}</span></td>
+        </tr>
+      `;
+    }).join('')
+    : '<tr><td colspan="6">لا توجد حجوزات حتى الآن.</td></tr>';
 }
 
 function renderBooks() {
@@ -125,6 +198,10 @@ async function loadSection(tab) {
     if (tab === 'dashboard') {
       const dashboard = await getAdminDashboard();
       renderDashboard(dashboard.counts);
+      renderReservationChart(dashboard.reservations_by_month, dashboard.current_month);
+      renderReservationStatuses(dashboard.reservation_statuses);
+      renderBranches(dashboard.branches);
+      renderRecentReservations(dashboard.recent_reservations);
     } else if (tab === 'books') {
       books = await getAdminBooks();
       renderBooks();

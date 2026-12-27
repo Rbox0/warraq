@@ -22,7 +22,7 @@ if (!$user || $user['role'] !== 'admin') {
     <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/components.css?v=20261227-6">
-    <link rel="stylesheet" href="../css/admin.css?v=20261227-4">
+    <link rel="stylesheet" href="../css/admin.css?v=20261227-6">
 </head>
 <body class="admin-page">
     <p class="admin-loading" id="adminLoading">جارٍ التحقق من صلاحيات الإدارة…</p>
@@ -46,6 +46,51 @@ if (!$user || $user['role'] !== 'admin') {
                 <h1>لوحة الإدارة</h1>
                 <p class="admin-subtitle">ملخص بيانات المكتبة والحجوزات المسجلة.</p>
                 <div id="dashboardCards" class="admin-stats"></div>
+                <div class="admin-dashboard-grid">
+                    <article class="admin-panel">
+                        <div class="admin-panel-heading">
+                            <div>
+                                <h2>الحجوزات خلال آخر 6 أشهر</h2>
+                                <p>عدد الحجوزات المسجلة لكل شهر.</p>
+                            </div>
+                        </div>
+                        <div id="reservationChart" class="admin-chart"></div>
+                    </article>
+                    <article class="admin-panel">
+                        <div class="admin-panel-heading">
+                            <div>
+                                <h2>حالة الحجوزات</h2>
+                                <p>توزيع الحجوزات حسب حالتها الحالية.</p>
+                            </div>
+                        </div>
+                        <div id="reservationStatusSummary" class="admin-status-summary"></div>
+                    </article>
+                </div>
+                <section class="admin-panel admin-branches-panel">
+                    <div class="admin-panel-heading">
+                        <div>
+                            <h2>فروع الاستلام</h2>
+                            <p>الحجوزات المسجلة وساعات العمل لكل فرع.</p>
+                        </div>
+                    </div>
+                    <div id="adminBranches" class="admin-branches"></div>
+                </section>
+                <section class="admin-panel admin-recent-panel">
+                    <div class="admin-panel-heading">
+                        <div>
+                            <h2>أحدث الحجوزات</h2>
+                            <p>آخر 5 حجوزات وصلت إلى المكتبة.</p>
+                        </div>
+                    </div>
+                    <div class="admin-table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>الرمز</th><th>القارئ</th><th>الفرع</th><th>تاريخ الطلب</th><th>الإجمالي</th><th>الحالة</th></tr>
+                            </thead>
+                            <tbody id="recentReservationsTable"></tbody>
+                        </table>
+                    </div>
+                </section>
             </section>
             <section id="booksSection" hidden>
                 <div class="admin-section-heading">
@@ -98,6 +143,6 @@ if (!$user || $user['role'] !== 'admin') {
         </main>
     </div>
     <div class="toast-wrap" id="toastWrap"></div>
-    <script type="module" src="../js/admin.js?v=20261227-6"></script>
+    <script type="module" src="../js/admin.js?v=20261227-8"></script>
 </body>
 </html>
