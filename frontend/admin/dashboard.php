@@ -17,18 +17,19 @@ if (!$user || $user['role'] !== 'admin') {
     <meta name="theme-color" content="#0d2e26">
     <meta name="color-scheme" content="light">
     <title>لوحة الإدارة | الورّاق</title>
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=20261227-1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/base.css?v=20261227-4">
     <link rel="stylesheet" href="../css/components.css?v=20261227-6">
-    <link rel="stylesheet" href="../css/admin.css?v=20261227-7">
+    <link rel="stylesheet" href="../css/admin.css?v=20261227-8">
 </head>
 <body class="admin-page">
     <p class="admin-loading" id="adminLoading">جارٍ التحقق من صلاحيات الإدارة…</p>
     <div id="adminApp" class="admin-layout" hidden>
         <aside class="admin-sidebar">
-            <a class="account-logo" href="../../index.html">الورّاق</a>
+            <a class="account-logo" href="../../index.html"><img class="site-logo-icon" src="../../favicon.svg?v=20261227-1" alt=""> الورّاق</a>
             <p id="adminWelcome" class="admin-welcome"></p>
             <nav id="adminNav" class="admin-nav" aria-label="قائمة الإدارة">
                 <button class="active" data-tab="dashboard" type="button">الرئيسية</button>

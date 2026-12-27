@@ -27,8 +27,14 @@
 }
 
 .admin-sidebar .account-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     margin: 0;
     color: var(--gold);
+    font-family: var(--disp);
+    font-size: 28px;
+    font-weight: 700;
     text-align: right
 }
 
