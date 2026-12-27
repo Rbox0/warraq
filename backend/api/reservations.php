@@ -9,13 +9,18 @@ if ($method === 'POST') {
     $input = request_data();
 
     $books = $input['books'] ?? [];
-    $branch = $input['branch'] ?? '';
+    $branchId = filter_var($input['branch'] ?? null, FILTER_VALIDATE_INT);
     $pickupDate = $input['pickup_date'] ?? '';
-    $branches = require __DIR__ . '/../data/branches.php';
-    $branchMap = array_column($branches, null, 'id');
 
-    if (!is_array($books) || $books === [] || !is_string($branch) || !isset($branchMap[$branch])) {
+    if (!is_array($books) || $books === [] || $branchId === false || $branchId < 1) {
         json_response(['error' => 'اختر كتاباً وفرع استلام صحيحاً'], 400);
+    }
+
+    $branchStmt = $pdo->prepare('SELECT name FROM branches WHERE id = ? AND is_active = 1');
+    $branchStmt->execute([$branchId]);
+    $branch = $branchStmt->fetch();
+    if (!$branch) {
+        json_response(['error' => 'فرع الاستلام غير متاح حالياً'], 400);
     }
 
     $date = is_string($pickupDate) && preg_match('/^\d{4}-\d{2}-\d{2}$/D', $pickupDate)
@@ -83,7 +88,7 @@ if ($method === 'POST') {
             $code,
             implode('، ', $booksText),
             $totalPrice,
-            $branchMap[$branch]['name'],
+            $branch['name'],
             $date->format('Y-m-d'),
             $user['id'],
         ]);

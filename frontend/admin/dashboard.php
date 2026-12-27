@@ -22,7 +22,7 @@ if (!$user || $user['role'] !== 'admin') {
     <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/components.css?v=20261227-6">
-    <link rel="stylesheet" href="../css/admin.css?v=20261227-6">
+    <link rel="stylesheet" href="../css/admin.css?v=20261227-7">
 </head>
 <body class="admin-page">
     <p class="admin-loading" id="adminLoading">جارٍ التحقق من صلاحيات الإدارة…</p>
@@ -33,6 +33,7 @@ if (!$user || $user['role'] !== 'admin') {
             <nav id="adminNav" class="admin-nav" aria-label="قائمة الإدارة">
                 <button class="active" data-tab="dashboard" type="button">الرئيسية</button>
                 <button data-tab="books" type="button">إدارة الكتب</button>
+                <button data-tab="branches" type="button">إدارة الفروع</button>
                 <button data-tab="reservations" type="button">الحجوزات</button>
                 <button data-tab="customers" type="button">حسابات القرّاء</button>
                 <button data-tab="newsletter" type="button">مشتركو النشرة</button>
@@ -128,6 +129,35 @@ if (!$user || $user['role'] !== 'admin') {
                 </div>
                 <div class="admin-table-wrap"><table><thead><tr><th>الكتاب</th><th>المؤلف</th><th>الفئة</th><th>السعر</th><th>التوفر</th><th>إجراء</th></tr></thead><tbody id="adminBooksTable"></tbody></table></div>
             </section>
+            <section id="branchesSection" hidden>
+                <div class="admin-section-heading">
+                    <div><h1>إدارة الفروع</h1><p class="admin-subtitle">أضف الفروع وعدّل بياناتها أو أوقفها مع الحفاظ على حجوزاتها السابقة.</p></div>
+                    <button class="btn btn-green" id="addBranchButton" type="button">إضافة فرع</button>
+                </div>
+                <div class="admin-form-panel" id="branchFormPanel" hidden>
+                    <h2 id="branchFormTitle">إضافة فرع</h2>
+                    <form id="branchForm" class="admin-book-form">
+                        <input id="branchId" name="id" type="hidden">
+                        <label>اسم الفرع<input id="branchName" name="name" required maxlength="100"></label>
+                        <label>ساعات العمل<input id="branchHours" name="hours" required maxlength="120" placeholder="يومياً 9ص – 12م"></label>
+                        <label>الحالة
+                            <select id="branchActive" name="is_active">
+                                <option value="1">نشط</option><option value="0">متوقف</option>
+                            </select>
+                        </label>
+                        <div class="admin-form-actions">
+                            <button class="btn btn-green" type="submit">حفظ</button>
+                            <button class="btn btn-ghost" id="cancelBranchButton" type="button">إلغاء</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="admin-table-wrap">
+                    <table>
+                        <thead><tr><th>الفرع</th><th>ساعات العمل</th><th>الحجوزات</th><th>الحالة</th><th>إجراء</th></tr></thead>
+                        <tbody id="adminBranchesTable"></tbody>
+                    </table>
+                </div>
+            </section>
             <section id="reservationsSection" hidden>
                 <h1>إدارة الحجوزات</h1><p class="admin-subtitle">راجع بيانات الاستلام وحدّث حالة كل حجز.</p>
                 <div class="admin-table-wrap"><table><thead><tr><th>الرمز</th><th>القارئ</th><th>البريد</th><th>الكتب</th><th>الفرع</th><th>التاريخ</th><th>الإجمالي</th><th>الحالة</th></tr></thead><tbody id="adminReservationsTable"></tbody></table></div>
@@ -143,6 +173,6 @@ if (!$user || $user['role'] !== 'admin') {
         </main>
     </div>
     <div class="toast-wrap" id="toastWrap"></div>
-    <script type="module" src="../js/admin.js?v=20261227-8"></script>
+    <script type="module" src="../js/admin.js?v=20261227-9"></script>
 </body>
 </html>

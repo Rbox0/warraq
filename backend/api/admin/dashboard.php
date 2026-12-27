@@ -34,15 +34,13 @@ foreach ($pdo->query('SELECT status, COUNT(*) AS total FROM reservations GROUP B
     }
 }
 
-$branchReservations = [];
-foreach ($pdo->query('SELECT branch, COUNT(*) AS total FROM reservations GROUP BY branch')->fetchAll() as $row) {
-    $branchReservations[$row['branch']] = (int) $row['total'];
-}
-$branches = require __DIR__ . '/../../data/branches.php';
-foreach ($branches as &$branch) {
-    $branch['reservation_count'] = $branchReservations[$branch['name']] ?? 0;
-}
-unset($branch);
+$branches = $pdo->query(
+    'SELECT b.id, b.name, b.hours, b.is_active, COUNT(r.id) AS reservation_count
+     FROM branches b
+     LEFT JOIN reservations r ON r.branch = b.name
+     GROUP BY b.id, b.name, b.hours, b.is_active
+     ORDER BY b.is_active DESC, b.name'
+)->fetchAll();
 
 $recentReservations = $pdo->query(
     'SELECT r.code, r.branch, r.created_at, r.total_price, r.status,

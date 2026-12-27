@@ -65,6 +65,17 @@ export const subscribe = email => request('newsletter.php', {
 export const getMyReservations = () => request('reservations.php?action=list');
 export const getAdminDashboard = () => request('admin/dashboard.php');
 export const getAdminBooks = () => request('admin/books.php');
+export const getAdminBranches = () => request('admin/branches.php');
+export const saveAdminBranch = (branch, id) => request('admin/branches.php', {
+  method: id ? 'PUT' : 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(id ? { ...branch, id } : branch)
+});
+export const setAdminBranchActive = (id, is_active) => request('admin/branches.php', {
+  method: 'PATCH',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ id, is_active })
+});
 export const saveAdminBook = (book, id) => request('admin/books.php', {
   method: id ? 'PUT' : 'POST',
   headers: { 'Content-Type': 'application/json' },

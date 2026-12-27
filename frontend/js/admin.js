@@ -1,15 +1,18 @@
 import {
   deleteAdminBook,
   getAdminBooks,
+  getAdminBranches,
   getAdminCustomers,
   getAdminDashboard,
   getAdminReservations,
   getAdminSubscribers,
   getCurrentUser,
   saveAdminBook,
+  saveAdminBranch,
+  setAdminBranchActive,
   signOut,
   updateAdminReservation
-} from './api.js';
+} from './api.js?v=20261227-9';
 import { confirmLogout } from './confirm.js?v=20261227-6';
 import { $, escapeHTML, formatPrice, getFirstName, showToast } from './ui.js?v=20261227-8';
 
@@ -23,11 +26,13 @@ const statuses = {
 const sections = {
   dashboard: $('#dashboardSection'),
   books: $('#booksSection'),
+  branches: $('#branchesSection'),
   reservations: $('#reservationsSection'),
   customers: $('#customersSection'),
   newsletter: $('#newsletterSection')
 };
 let books = [];
+let branches = [];
 
 function setNotice(message) {
   $('#adminNotice').textContent = message;
@@ -97,9 +102,30 @@ function renderBranches(branches) {
       <h3>${escapeHTML(branch.name)}</h3>
       <p>${escapeHTML(branch.hours)}</p>
       <strong>${Number(branch.reservation_count).toLocaleString('en-US')}</strong>
-      <span>حجز مسجل</span>
+      <span>${Number(branch.is_active) === 1 ? 'نشط · عدد الحجوزات' : 'متوقف · عدد الحجوزات'}</span>
     </article>
   `).join('');
+}
+
+function renderAdminBranches() {
+  $('#adminBranchesTable').innerHTML = branches.length
+    ? branches.map(branch => {
+      const isActive = Number(branch.is_active) === 1;
+      const id = Number(branch.id);
+      return `
+        <tr>
+          <td>${escapeHTML(branch.name)}</td>
+          <td>${escapeHTML(branch.hours)}</td>
+          <td>${Number(branch.reservation_count).toLocaleString('en-US')}</td>
+          <td><span class="admin-status-badge" data-status="${isActive ? 'completed' : 'cancelled'}">${isActive ? 'نشط' : 'متوقف'}</span></td>
+          <td>
+            <button class="admin-button edit-branch" data-id="${id}" type="button">تعديل</button>
+            <button class="admin-button ${isActive ? 'danger' : ''} toggle-branch" data-id="${id}" type="button">${isActive ? 'إيقاف' : 'تفعيل'}</button>
+          </td>
+        </tr>
+      `;
+    }).join('')
+    : '<tr><td colspan="5">لا توجد فروع مسجلة.</td></tr>';
 }
 
 function renderRecentReservations(reservations) {
@@ -192,6 +218,18 @@ function fillBookForm(book) {
   $('#bookTitle').focus();
 }
 
+function fillBranchForm(branch = null) {
+  const form = $('#branchForm');
+  form.reset();
+  $('#branchId').value = branch?.id || '';
+  $('#branchName').value = branch?.name || '';
+  $('#branchHours').value = branch?.hours || '';
+  $('#branchActive').value = branch ? String(Number(branch.is_active)) : '1';
+  $('#branchFormTitle').textContent = branch ? 'تعديل بيانات الفرع' : 'إضافة فرع';
+  $('#branchFormPanel').hidden = false;
+  $('#branchName').focus();
+}
+
 async function loadSection(tab) {
   setNotice('');
   try {
@@ -205,6 +243,9 @@ async function loadSection(tab) {
     } else if (tab === 'books') {
       books = await getAdminBooks();
       renderBooks();
+    } else if (tab === 'branches') {
+      branches = await getAdminBranches();
+      renderAdminBranches();
     } else if (tab === 'reservations') {
       renderReservations(await getAdminReservations());
     } else if (tab === 'customers') {
@@ -254,6 +295,27 @@ $('#bookForm').addEventListener('submit', async event => {
   }
 });
 
+$('#addBranchButton').addEventListener('click', () => fillBranchForm());
+$('#cancelBranchButton').addEventListener('click', () => {
+  $('#branchFormPanel').hidden = true;
+});
+$('#branchForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(event.currentTarget));
+  const id = data.id ? Number(data.id) : null;
+  delete data.id;
+  data.is_active = Number(data.is_active);
+
+  try {
+    await saveAdminBranch(data, id);
+    $('#branchFormPanel').hidden = true;
+    showToast(id ? 'تم تحديث بيانات الفرع' : 'تمت إضافة الفرع');
+    await loadSection('branches');
+  } catch (error) {
+    setNotice(error.message);
+  }
+});
+
 $('#adminBooksTable').addEventListener('click', async event => {
   const editButton = event.target.closest('.edit-book');
   const deleteButton = event.target.closest('.delete-book');
@@ -267,6 +329,27 @@ $('#adminBooksTable').addEventListener('click', async event => {
     await deleteAdminBook(Number(deleteButton.dataset.id));
     showToast('تم حذف الكتاب');
     await loadSection('books');
+  } catch (error) {
+    setNotice(error.message);
+  }
+});
+
+$('#adminBranchesTable').addEventListener('click', async event => {
+  const editButton = event.target.closest('.edit-branch');
+  const toggleButton = event.target.closest('.toggle-branch');
+  if (editButton) {
+    fillBranchForm(branches.find(branch => Number(branch.id) === Number(editButton.dataset.id)));
+    return;
+  }
+  if (!toggleButton) return;
+
+  const branch = branches.find(item => Number(item.id) === Number(toggleButton.dataset.id));
+  if (!branch) return;
+  const isActive = Number(branch.is_active) === 1;
+  try {
+    await setAdminBranchActive(Number(branch.id), isActive ? 0 : 1);
+    showToast(isActive ? 'تم إيقاف استقبال الحجوزات في الفرع' : 'تم تفعيل الفرع');
+    await loadSection('branches');
   } catch (error) {
     setNotice(error.message);
   }

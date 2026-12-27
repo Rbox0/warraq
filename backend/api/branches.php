@@ -2,4 +2,7 @@
 require_once __DIR__ . '/../bootstrap.php';
 require_method('GET');
 
-json_response(require __DIR__ . '/../data/branches.php');
+$branches = $pdo->query(
+    'SELECT id, name, hours FROM branches WHERE is_active = 1 ORDER BY id'
+)->fetchAll();
+json_response($branches);
