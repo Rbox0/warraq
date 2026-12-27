@@ -210,6 +210,8 @@ $('#adminReservationsTable').addEventListener('change', async event => {
 });
 
 $('#adminLogout').addEventListener('click', async () => {
+  if (!window.confirm('هل تريد تسجيل الخروج؟')) return;
+
   try {
     await signOut();
     window.location.replace('../login.html?next=admin/dashboard.php');

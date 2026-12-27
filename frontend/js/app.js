@@ -13,6 +13,8 @@ function initializeNavigation() {
     link.addEventListener('click', () => $('#navLinks').classList.remove('open'));
   });
   $('#logoutBtn').addEventListener('click', async () => {
+    if (!window.confirm('هل تريد تسجيل الخروج؟')) return;
+
     try {
       await signOut();
       window.location.reload();

@@ -98,6 +98,6 @@ if (!$user || $user['role'] !== 'admin') {
         </main>
     </div>
     <div class="toast-wrap" id="toastWrap"></div>
-    <script type="module" src="../js/admin.js"></script>
+    <script type="module" src="../js/admin.js?v=20261227-5"></script>
 </body>
 </html>

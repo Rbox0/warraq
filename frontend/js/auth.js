@@ -60,6 +60,8 @@ form.addEventListener('submit', async event => {
 });
 
 $('#adminAccountLogout')?.addEventListener('click', async () => {
+  if (!window.confirm('هل تريد تسجيل الخروج؟')) return;
+
   try {
     await signOut();
     window.location.reload();
