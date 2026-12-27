@@ -212,7 +212,7 @@ $('#adminReservationsTable').addEventListener('change', async event => {
 $('#adminLogout').addEventListener('click', async () => {
   try {
     await signOut();
-    window.location.replace('../login.html?next=admin/index.html');
+    window.location.replace('../login.html?next=admin/dashboard.html');
   } catch (error) {
     setNotice(error.message);
   }
@@ -221,7 +221,7 @@ $('#adminLogout').addEventListener('click', async () => {
 try {
   const { user } = await getCurrentUser();
   if (!user) {
-    window.location.replace('../login.html?next=admin/index.html');
+    window.location.replace('../login.html?next=admin/dashboard.html');
   } else if (user.role !== 'admin') {
     window.location.replace('../account.html');
   } else {

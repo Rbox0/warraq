@@ -4,12 +4,15 @@ import { $ } from './ui.js';
 const form = $('#authForm');
 const notice = $('#authNotice');
 const parameters = new URLSearchParams(window.location.search);
-const isAdminLogin = parameters.get('next') === 'admin/index.html';
+const isAdminLogin = parameters.get('next') === 'admin/dashboard.html';
 
 function destination(user) {
-  if (user.role === 'admin') return 'admin/index.html';
+  if (user.role === 'admin') return 'admin/dashboard.html';
   const next = parameters.get('next');
-  if (['index.html', 'account.html'].includes(next)) {
+  if (next === 'index.html') {
+    return '../index.html';
+  }
+  if (next === 'account.html') {
     return next;
   }
   return 'account.html';

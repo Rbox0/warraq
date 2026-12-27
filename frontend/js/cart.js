@@ -135,7 +135,7 @@ async function submitReservation() {
   } catch (error) {
     console.error('تعذر إنشاء الحجز:', error);
     if (error.status === 401) {
-      window.location.assign('login.html?next=index.html');
+      window.location.assign('frontend/login.html?next=index.html');
       return;
     }
     showToast(error.message);

@@ -6,7 +6,7 @@ try {
   if (!user) {
     window.location.replace('login.html?next=account.html');
   } else if (user.role === 'admin') {
-    window.location.replace('admin/index.html');
+    window.location.replace('admin/dashboard.html');
   } else {
     $('#accountName').textContent = user.name;
     $('#accountEmail').textContent = user.email;
@@ -35,7 +35,7 @@ try {
 $('#accountLogout').addEventListener('click', async () => {
   try {
     await signOut();
-    window.location.replace('index.html');
+    window.location.replace('../index.html');
   } catch (error) {
     $('#accountNotice').textContent = error.message;
   }
