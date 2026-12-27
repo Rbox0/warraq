@@ -22,7 +22,7 @@ if (!$user || $user['role'] !== 'admin') {
     <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/components.css">
-    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/admin.css?v=20261227-4">
 </head>
 <body class="admin-page">
     <p class="admin-loading" id="adminLoading">جارٍ التحقق من صلاحيات الإدارة…</p>

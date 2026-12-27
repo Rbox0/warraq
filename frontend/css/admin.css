@@ -63,7 +63,17 @@
 
 .admin-back {
     margin-top: auto;
-    color: #d4ddce
+    padding: 10px 13px;
+    border: 1px solid rgba(246, 241, 228, .22);
+    border-radius: 7px;
+    color: var(--paper);
+    transition: .2s
+}
+
+.admin-back:hover {
+    border-color: var(--gold);
+    background: rgba(217, 161, 60, .14);
+    color: var(--gold)
 }
 
 .admin-logout {

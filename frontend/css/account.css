@@ -110,17 +110,18 @@
     text-align: center
 }
 
-.auth-hint a,
-.back-link {
+.auth-hint a {
     color: var(--green);
     font-weight: 700;
     text-decoration: underline
 }
 
 .back-link {
-    display: block;
+    display: flex;
+    width: fit-content;
     margin-top: 20px;
-    text-align: center
+    margin-inline: auto;
+    text-decoration: none
 }
 
 .account-heading {
