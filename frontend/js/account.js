@@ -1,4 +1,5 @@
 import { getCurrentUser, getMyReservations, signOut } from './api.js';
+import { confirmLogout } from './confirm.js?v=20261227-6';
 import { $, escapeHTML, formatPrice } from './ui.js';
 
 try {
@@ -33,7 +34,7 @@ try {
 }
 
 $('#accountLogout').addEventListener('click', async () => {
-  if (!window.confirm('هل تريد تسجيل الخروج؟')) return;
+  if (!await confirmLogout()) return;
 
   try {
     await signOut();

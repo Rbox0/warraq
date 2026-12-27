@@ -1,4 +1,5 @@
 import { authenticate, getCurrentUser, signOut } from './api.js';
+import { confirmLogout } from './confirm.js?v=20261227-6';
 import { $ } from './ui.js';
 
 const form = $('#authForm');
@@ -60,7 +61,7 @@ form.addEventListener('submit', async event => {
 });
 
 $('#adminAccountLogout')?.addEventListener('click', async () => {
-  if (!window.confirm('هل تريد تسجيل الخروج؟')) return;
+  if (!await confirmLogout()) return;
 
   try {
     await signOut();

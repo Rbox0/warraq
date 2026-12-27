@@ -21,7 +21,7 @@ if (!$user || $user['role'] !== 'admin') {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/base.css">
-    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/components.css?v=20261227-6">
     <link rel="stylesheet" href="../css/admin.css?v=20261227-4">
 </head>
 <body class="admin-page">
@@ -98,6 +98,6 @@ if (!$user || $user['role'] !== 'admin') {
         </main>
     </div>
     <div class="toast-wrap" id="toastWrap"></div>
-    <script type="module" src="../js/admin.js?v=20261227-5"></script>
+    <script type="module" src="../js/admin.js?v=20261227-6"></script>
 </body>
 </html>

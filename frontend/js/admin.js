@@ -10,6 +10,7 @@ import {
   signOut,
   updateAdminReservation
 } from './api.js';
+import { confirmLogout } from './confirm.js?v=20261227-6';
 import { $, escapeHTML, formatPrice, getFirstName, showToast } from './ui.js';
 
 const statuses = {
@@ -210,7 +211,7 @@ $('#adminReservationsTable').addEventListener('change', async event => {
 });
 
 $('#adminLogout').addEventListener('click', async () => {
-  if (!window.confirm('هل تريد تسجيل الخروج؟')) return;
+  if (!await confirmLogout()) return;
 
   try {
     await signOut();

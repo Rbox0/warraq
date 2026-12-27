@@ -2,6 +2,7 @@ import { findBook, initializeCatalog } from './catalog.js';
 import { initializeBranches } from './branches.js';
 import { addToCart, initializeCart, refreshCart } from './cart.js';
 import { getCurrentUser, signOut } from './api.js';
+import { confirmLogout } from './confirm.js?v=20261227-6';
 import { initializeNewsletter } from './newsletter.js';
 import { $, animateCounter, observeReveals, showToast } from './ui.js';
 
@@ -13,7 +14,7 @@ function initializeNavigation() {
     link.addEventListener('click', () => $('#navLinks').classList.remove('open'));
   });
   $('#logoutBtn').addEventListener('click', async () => {
-    if (!window.confirm('هل تريد تسجيل الخروج؟')) return;
+    if (!await confirmLogout()) return;
 
     try {
       await signOut();

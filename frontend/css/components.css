@@ -58,3 +58,40 @@
     cursor: wait;
     opacity: .65
 }
+
+.logout-dialog {
+    width: min(420px, calc(100% - 32px));
+    max-width: none;
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 5px 5px 0 var(--ink)
+}
+
+.logout-dialog::backdrop {
+    background: rgba(20, 26, 22, .58);
+    backdrop-filter: blur(3px)
+}
+
+.logout-dialog__content {
+    padding: 24px
+}
+
+.logout-dialog__content h2 {
+    margin-bottom: 6px;
+    font-size: 25px
+}
+
+.logout-dialog__content p {
+    margin-bottom: 22px;
+    color: var(--muted)
+}
+
+.logout-dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px
+}
