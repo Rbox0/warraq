@@ -54,6 +54,20 @@ CREATE TABLE IF NOT EXISTS reservations (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS notifications (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  reservation_id INT UNSIGNED NOT NULL,
+  status ENUM('pending', 'confirmed', 'ready', 'completed', 'cancelled') NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  read_at TIMESTAMP NULL DEFAULT NULL,
+  INDEX idx_notifications_user_read (user_id, read_at, created_at),
+  CONSTRAINT fk_notifications_user
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+  CONSTRAINT fk_notifications_reservation
+    FOREIGN KEY (reservation_id) REFERENCES reservations (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 SET @schema_name = DATABASE();
 SET @has_user_id = (
   SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS

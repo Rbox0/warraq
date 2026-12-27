@@ -63,6 +63,12 @@ export const subscribe = email => request('newsletter.php', {
   body: JSON.stringify({ email })
 });
 export const getMyReservations = () => request('reservations.php?action=list');
+export const getMyNotifications = () => request('notifications.php');
+export const markMyNotificationsRead = () => request('notifications.php', {
+  method: 'PATCH',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({})
+});
 export const getAdminDashboard = () => request('admin/dashboard.php');
 export const getAdminBooks = () => request('admin/books.php');
 export const getAdminBranches = () => request('admin/branches.php');

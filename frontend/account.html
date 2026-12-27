@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/components.css?v=20261227-6">
-    <link rel="stylesheet" href="css/account.css?v=20261227-4">
+    <link rel="stylesheet" href="css/account.css?v=20261227-5">
 </head>
 <body class="account-page">
     <main class="account-shell account-shell-wide">
@@ -26,12 +26,20 @@
                 </div>
                 <button class="btn btn-ghost" id="accountLogout" type="button">تسجيل الخروج</button>
             </div>
+            <section class="account-notifications" aria-labelledby="notificationsTitle">
+                <div class="account-notifications-heading">
+                    <h2 id="notificationsTitle">إشعارات حجوزاتك</h2>
+                    <span class="notification-count" id="notificationCount" aria-live="polite">0</span>
+                    <button class="btn btn-ghost" id="markNotificationsRead" type="button" hidden>تحديد الكل كمقروء</button>
+                </div>
+                <div id="accountNotifications" class="account-notification-list" aria-live="polite"></div>
+            </section>
             <h2>حجوزاتي</h2>
             <div id="accountReservations" class="account-reservations"></div>
             <p class="auth-notice" id="accountNotice" role="alert"></p>
             <a class="back-link btn btn-ghost" href="../index.html">العودة إلى المكتبة</a>
         </section>
     </main>
-    <script type="module" src="js/account.js?v=20261227-6"></script>
+    <script type="module" src="js/account.js?v=20261227-7"></script>
 </body>
 </html>

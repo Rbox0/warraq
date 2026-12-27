@@ -23,18 +23,38 @@ $id = filter_var($input['id'] ?? null, FILTER_VALIDATE_INT);
 $status = $input['status'] ?? '';
 if (
     $id === false || $id < 1 ||
+    !is_string($status) ||
     !in_array($status, ['pending', 'confirmed', 'ready', 'completed', 'cancelled'], true)
 ) {
     json_response(['error' => 'رقم الحجز أو حالته غير صالحة'], 422);
 }
 
-$stmt = $pdo->prepare('UPDATE reservations SET status = ? WHERE id = ?');
-$stmt->execute([$status, $id]);
-if (!$stmt->rowCount()) {
-    $check = $pdo->prepare('SELECT id FROM reservations WHERE id = ?');
-    $check->execute([$id]);
-    if (!$check->fetch()) {
+try {
+    $pdo->beginTransaction();
+    $stmt = $pdo->prepare('SELECT user_id, status FROM reservations WHERE id = ? FOR UPDATE');
+    $stmt->execute([$id]);
+    $reservation = $stmt->fetch();
+    if (!$reservation) {
+        $pdo->rollBack();
         json_response(['error' => 'الحجز غير موجود'], 404);
     }
+
+    if ($reservation['status'] !== $status) {
+        $update = $pdo->prepare('UPDATE reservations SET status = ? WHERE id = ?');
+        $update->execute([$status, $id]);
+        if ($reservation['user_id'] !== null) {
+            $notification = $pdo->prepare(
+                'INSERT INTO notifications (user_id, reservation_id, status) VALUES (?, ?, ?)'
+            );
+            $notification->execute([$reservation['user_id'], $id, $status]);
+        }
+    }
+    $pdo->commit();
+} catch (PDOException $e) {
+    if ($pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
+    error_log($e->getMessage());
+    json_response(['error' => 'تعذر تحديث حالة الحجز'], 500);
 }
 json_response(['success' => true]);
