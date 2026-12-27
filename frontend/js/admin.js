@@ -10,7 +10,7 @@ import {
   signOut,
   updateAdminReservation
 } from './api.js';
-import { $, escapeHTML, formatPrice, showToast } from './ui.js';
+import { $, escapeHTML, formatPrice, getFirstName, showToast } from './ui.js';
 
 const statuses = {
   pending: 'بانتظار التأكيد',
@@ -225,7 +225,7 @@ try {
   } else if (user.role !== 'admin') {
     window.location.replace('../account.html');
   } else {
-    $('#adminWelcome').textContent = `مرحباً، ${user.name}`;
+    $('#adminWelcome').textContent = `مرحباً، ${getFirstName(user.name)}`;
     $('#adminLoading').hidden = true;
     $('#adminApp').hidden = false;
     await loadSection('dashboard');

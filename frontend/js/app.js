@@ -3,7 +3,7 @@ import { initializeBranches } from './branches.js';
 import { addToCart, initializeCart, refreshCart } from './cart.js';
 import { getCurrentUser, signOut } from './api.js';
 import { initializeNewsletter } from './newsletter.js';
-import { $, animateCounter, observeReveals, showToast } from './ui.js';
+import { $, animateCounter, getFirstName, observeReveals, showToast } from './ui.js';
 
 function initializeNavigation() {
   $('#menuToggle').addEventListener('click', () => {
@@ -27,7 +27,9 @@ async function initializeAccountNavigation() {
     const { user } = await getCurrentUser();
     const link = $('#authLink');
     if (!user) return;
-    link.textContent = user.role === 'admin' ? 'لوحة الإدارة' : `مرحباً، ${user.name}`;
+    link.textContent = user.role === 'admin'
+      ? 'لوحة الإدارة'
+      : `مرحباً، ${getFirstName(user.name)}`;
     link.href = user.role === 'admin' ? 'frontend/admin/dashboard.php' : 'frontend/account.html';
     $('#logoutBtn').hidden = false;
   } catch (error) {

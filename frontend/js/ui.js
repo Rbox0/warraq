@@ -1,5 +1,9 @@
 export const $ = selector => document.querySelector(selector);
 
+export function getFirstName(fullName) {
+  return fullName.trim().split(/\s+/)[0];
+}
+
 export function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, character => ({
     '&': '&amp;',
